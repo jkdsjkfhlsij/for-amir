@@ -1,0 +1,320 @@
+/* =========================================================
+   STYLE.CSS — внешний вид игры
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+body {
+    background: linear-gradient(to bottom, #1a1a2e 0%, #16213e 100%);
+    overflow: hidden;
+    font-family: 'VT323', monospace;
+    color: #fff;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* ===== ВЕРХНЯЯ ПЛАШКА ПРОГРЕССА ===== */
+#progressBar {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #ffd700;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+    color: #ffd700;
+    z-index: 100;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* ===== ПЛАШКА С НАЗВАНИЕМ КАРТЫ ===== */
+#mapBanner {
+    position: fixed;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(45, 27, 78, 0.94);
+    border: 3px solid #ff6b9d;
+    border-radius: 12px;
+    padding: 12px 26px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 13px;
+    color: #fff;
+    text-align: center;
+    z-index: 150;
+    box-shadow: 0 0 24px rgba(255, 107, 157, 0.6);
+    animation: bannerIn 0.5s ease-out;
+    line-height: 1.6;
+}
+#mapBanner small {
+    display: block;
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    color: #ffb7d5;
+    margin-top: 4px;
+}
+@keyframes bannerIn {
+    0% { opacity: 0; transform: translateX(-50%) translateY(-14px) scale(0.9); }
+    100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+/* ===== ЗАТЕМНЕНИЕ ПРИ ПЕРЕХОДЕ ===== */
+#fadeScreen {
+    position: fixed;
+    inset: 0;
+    background: #140c20;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    z-index: 900;
+}
+#fadeScreen.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ===== ХОЛСТ ДЛЯ САЛЮТА ===== */
+#fxCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1500;
+    display: none;
+}
+#fxCanvas.active {
+    display: block;
+}
+
+/* ===== ПОДСКАЗКА "ОТКРЫТЬ" ===== */
+#hintBox {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #ff6b9d;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    color: #fff;
+    z-index: 100;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.05); }
+}
+
+/* ===== ВИРТУАЛЬНЫЙ ДЖОЙСТИК ===== */
+#joystickArea {
+    display: none;
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 120px;
+    height: 120px;
+    z-index: 200;
+}
+
+#joystickBase {
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    position: relative;
+}
+
+#joystickStick {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.1s;
+}
+
+/* ===== КНОПКА ДЕЙСТВИЯ ===== */
+#actionBtn {
+    display: none;
+    position: fixed;
+    bottom: 50px;
+    right: 50px;
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 107, 157, 0.8);
+    border: 3px solid #fff;
+    border-radius: 50%;
+    font-size: 40px;
+    line-height: 74px;
+    text-align: center;
+    z-index: 200;
+    box-shadow: 0 0 15px rgba(255, 107, 157, 0.6);
+    animation: pulse 2s infinite;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+    #joystickArea, #actionBtn {
+        display: block;
+    }
+}
+
+/* ===== ОКНО ДИАЛОГА / МИНИ-ИГРЫ / ПИСЬМА ===== */
+  #overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20,10,20,.78);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+}
+
+  #overlayBox {
+    background: #ffe4f0;
+    border: 4px solid #c06080;
+    border-radius: 0;
+    padding: 0;
+    max-width: 520px;
+    width: 92%;
+    max-height: 86vh;
+    overflow-y: auto;
+    box-shadow: 8px 8px 0 rgba(0,0,0,.25), inset 0 0 0 2px #fff;
+    position: relative;
+    text-align: center;
+}
+#overlayBox::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    background: linear-gradient(90deg, #ffb0d0, #ffd0e8);
+    border-bottom: 3px solid #c06080;
+} 
+
+
+ #overlayTitle {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    color: #8b2050;
+    margin: 10px 12px 14px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 2px 2px 0 #ffd0e8;
+}
+ #overlayContent {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #3a1a2e;
+    white-space: pre-wrap;
+    margin: 0 18px 18px;
+    position: relative;
+    z-index: 1;
+}
+
+   #overlayBtn {
+    display: inline-block;
+    background: #ffb0d0;
+    border: 3px solid #8b2050;
+    box-shadow: 4px 4px 0 #8b2050;
+    padding: 10px 22px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    color: #3a1a2e;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    transition: transform .1s;
+}
+#overlayBtn:hover {
+    background: #ffd0e8;
+}
+#overlayBtn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #8b2050;
+}
+
+#overlayBtn:hover {
+    background: #ff85b3;
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none !important;
+}
+
+#overlayBox::-webkit-scrollbar {
+    width: 8px;
+}
+#overlayBox::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+#overlayBox::-webkit-scrollbar-thumb {
+    background: #ffd700;
+    border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+    #progressBar {
+        font-size: 10px;
+        padding: 6px 12px;
+    }
+    #mapBanner {
+        font-size: 9px;
+        padding: 8px 16px;
+        top: 50px;
+    }
+    #mapBanner small {
+        font-size: 15px;
+    }
+    #hintBox {
+        font-size: 8px;
+        padding: 8px 16px;
+        bottom: 180px;
+    }
+    #overlayBox {
+        padding: 20px;
+        max-width: 90%;
+    }
+    #overlayTitle {
+        font-size: 14px;
+    }
+    #overlayContent {
+        font-size: 18px;
+    }
+    #overlayBtn {
+        font-size: 10px;
+        padding: 10px 20px;
+    }
+}
